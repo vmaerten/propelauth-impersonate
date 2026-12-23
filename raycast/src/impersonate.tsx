@@ -42,7 +42,7 @@ export default function Command() {
         orgs.data?.map((org) => (
           <List.Item
             key={org.org_id}
-            title={org.name}
+            title={orgLabel(org)}
             icon={envIcon(env, Icon.Building)}
             actions={
               <ActionPanel>
@@ -137,6 +137,18 @@ function showFailure(title: string, error: unknown) {
     message,
     primaryAction: { title: "Copy Error", onAction: () => Clipboard.copy(message) },
   });
+}
+
+// orgLabel is the org's name, followed by the text values of its metadata, such as an ID of the
+// product's own, by key: "Alan (AC1002)". An organization cached by an extension older than its
+// metadata has none.
+function orgLabel(org: Org): string {
+  const metadata = org.metadata ?? {};
+  const values = Object.keys(metadata)
+    .sort()
+    .map((k) => metadata[k])
+    .filter((v): v is string => typeof v === "string" && v !== "");
+  return values.length ? `${org.name} (${values.join(", ")})` : org.name;
 }
 
 // envIcon tints icon with the environment's color, when it is a hex one rather than an ANSI number.
