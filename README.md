@@ -159,7 +159,7 @@ Each step of the TUI is also a command of its own, for a launcher such as the [R
 | Command | Prints |
 | --- | --- |
 | `impersonate envs` | The environments of the config file, with their `name`, `auth_hostname`, `secret` and `color`. |
-| `impersonate orgs -e <env>` | The organizations of the environment by name, with their `org_id` and `name`. |
+| `impersonate orgs -e <env>` | The organizations of the environment by name, with their `org_id`, `name` and PropelAuth `metadata`. |
 | `impersonate users -e <env> <org-id>` | The users of the organization by email, disabled and locked ones included, with their `user_id`, `email`, `first_name`, `last_name`, `role` in it, `enabled` and `locked`. |
 | `impersonate open -e <env> <user-id>` | Nothing: it impersonates the user, as picking them in the TUI does. |
 

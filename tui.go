@@ -36,9 +36,9 @@ type errMsg struct{ err error }
 
 type orgItem org
 
-func (o orgItem) Title() string       { return o.Name }
+func (o orgItem) Title() string       { return org(o).label() }
 func (o orgItem) Description() string { return "" }
-func (o orgItem) FilterValue() string { return o.Name }
+func (o orgItem) FilterValue() string { return o.Title() }
 
 type userItem struct {
 	user

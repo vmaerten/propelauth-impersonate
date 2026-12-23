@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"net/url"
 	"slices"
@@ -21,8 +22,24 @@ type propelAuth struct {
 }
 
 type org struct {
-	ID   string `json:"org_id"`
-	Name string `json:"name"`
+	ID       string         `json:"org_id"`
+	Name     string         `json:"name"`
+	Metadata map[string]any `json:"metadata"`
+}
+
+// label is the org's name, followed by the text values of its metadata, such as an ID of the
+// product's own, by key: "Alan (AC1002)".
+func (o org) label() string {
+	var values []string
+	for _, k := range slices.Sorted(maps.Keys(o.Metadata)) {
+		if v, ok := o.Metadata[k].(string); ok && v != "" {
+			values = append(values, v)
+		}
+	}
+	if len(values) == 0 {
+		return o.Name
+	}
+	return o.Name + " (" + strings.Join(values, ", ") + ")"
 }
 
 type user struct {

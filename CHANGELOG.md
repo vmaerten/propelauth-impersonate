@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### ✨ Features
+
+- The TUI and the Raycast extension show the text values of an organization's PropelAuth metadata, such as an account ID, after its name, as in `Alan (AC1002)`, and find it by them. `impersonate orgs` prints the metadata.
+
 ## 0.7.0 - 2026-11-02
 
 ### ✨ Features

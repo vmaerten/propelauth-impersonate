@@ -77,3 +77,19 @@ func TestDisabledUsersAreHiddenUntilToggled(t *testing.T) {
 		t.Errorf("%d users titled %q once toggled, want all 3", got, m.users.Title)
 	}
 }
+
+func TestOrgLabelHasTextMetadata(t *testing.T) {
+	tests := []struct {
+		metadata map[string]any
+		want     string
+	}{
+		{map[string]any{"is_active": true, "plan": "", "account_id": "AC1002", "region": "eu"}, "Alan (AC1002, eu)"},
+		{map[string]any{"is_active": true}, "Alan"},
+		{nil, "Alan"},
+	}
+	for _, tt := range tests {
+		if got := (org{Name: "Alan", Metadata: tt.metadata}).label(); got != tt.want {
+			t.Errorf("label with %v = %q, want %q", tt.metadata, got, tt.want)
+		}
+	}
+}

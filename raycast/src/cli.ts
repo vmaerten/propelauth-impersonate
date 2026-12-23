@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { promisify } from "node:util";
 
 export type Env = { name: string; color: string };
-export type Org = { org_id: string; name: string };
+export type Org = { org_id: string; name: string; metadata?: Record<string, unknown> | null };
 export type User = {
   user_id: string;
   email: string;
